@@ -14,11 +14,13 @@
             android:exported="true"
             android:launchMode="singleTop">
 
+            <!-- Launcher Icon -->
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
+            <!-- 1. Standard Excel & Generic Document MIME types used by WhatsApp on Android 11 -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -26,26 +28,26 @@
                 <data android:scheme="content" />
                 <data android:scheme="file" />
                 <data android:mimeType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
+                <data android:mimeType="application/vnd.ms-excel" />
+                <data android:mimeType="application/octet-stream" />
+                <data android:mimeType="application/x-excel" />
+                <data android:mimeType="application/x-msexcel" />
             </intent-filter>
 
+            <!-- 2. Catch-all for WhatsApp FileProvider URIs without a .xlsx suffix -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="content" />
-                <data android:scheme="file" />
-                <data android:host="*" />
                 <data android:mimeType="*/*" />
-                <data android:pathPattern=".*\.xlsx" />
-                <data android:pathPattern=".*\..*\.xlsx" />
-                <data android:pathPattern=".*\..*\..*\.xlsx" />
-                <data android:pathPattern=".*\.XLSX" />
             </intent-filter>
 
+            <!-- 3. Share / Forward from WhatsApp -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
-                <data android:mimeType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
+                <data android:mimeType="*/*" />
             </intent-filter>
 
         </activity>
